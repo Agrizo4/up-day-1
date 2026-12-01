@@ -1,19 +1,31 @@
 <?php
+$data = "молоко:80, хлеб:45, сыр:320, яблоки:150, кофе:540";
 
-$countFizz = 0;
-for ($i = 1; $i <= 30; $i++) {
-    if($i % 3 === 0 && $i % 5 === 0) {
-        echo "FizzBuzz \n";
-        continue;
-    }elseif($i % 3 === 0) {
-        echo "Fizz (нечетное, т.к. $i) \n";
-        $countFizz++;
-        continue;
-    } elseif ($i % 5 === 0) {
-        echo "Buzz \n";
-        continue;
-    }
-    echo $i % 2 == 0 ? "(четное) \n" : "(нечетное) \n";
+foreach(explode(",", $data) as $line) {
+    $parts = explode(":", trim($line));
+    $names[] = $parts[0];
+    $prices[]  = (int)$parts[1];
 }
 
-echo "Всего fizz = $countFizz";
+$sumPrice = array_sum($prices);
+$maxPrice = max($prices);
+$minPrice = min($prices);
+$avgPrice = round($sumPrice / count($prices));
+
+function formatPrice($price)
+{
+    return "$price руб.";
+}
+
+echo "Общая сумма: $sumPrice\n";
+echo "Максимальная цена: $maxPrice\n";
+echo "Минимальная цена: $minPrice\n";
+echo "Средняя цена: $avgPrice\n";
+
+foreach($prices as $price) {
+    echo formatPrice($price);
+    echo "\n";
+}
+
+sort($names);
+echo "Список: " . implode(', ',$names);
