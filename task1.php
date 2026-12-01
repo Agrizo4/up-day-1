@@ -1,17 +1,19 @@
 <?php
-$rub = 15000;
-$usdRate = 92.5;
-$eurRate = 99.8;
+$login = 'fahargaleev';
+$loginUpper = strtoupper(mb_substr($login, 0, 3));
+$specSymbol = ["!","#","$","%"];
+$random = rand(100, 999);
+$randomSpecSymbol = $specSymbol[rand(0, count($specSymbol) - 1)];
 
-$allInUsd = round($rub / $usdRate);
-$allInEur = round($rub / $eurRate);
+$password = "$loginUpper$random$randomSpecSymbol";
 
-$usd = round($allInUsd - $allInUsd * 0.02);
-$eur = round($allInEur - $allInEur * 0.02);
+echo "$password\n";
+echo mb_strlen($password);
+echo "\n";
 
-if($usd < 100){
-    echo "Сумма слишком мала для обмена»";
-} else {
-    echo "$rub руб. = $usd долларов (с учетом комиссии) \n";
-    echo "$rub руб. = $eur евро (с учетом комиссии)  \n";
+if(mb_strlen($password) < 8) {
+    $password = str_pad($password, 8, "!");
 }
+
+$maskPass = mb_substr($password, 0, 2) . str_repeat("*", mb_strlen($password) - 2);
+echo "$maskPass\n";
